@@ -1,140 +1,197 @@
 /**
  * Single source of truth for every word on this site.
  *
- * Copy is drawn from two JD-targeted resumes (AI Software Engineer / Forward
- * Deployed Engineer) and cross-checked against the live public repos at
- * github.com/Adhrit-Verma. Where a repo and a resume disagree, the repo wins —
- * it is the artifact a reader can actually go and verify.
+ * Drawn from the master resume (SOFTWARE ENGINEER — BACKEND, Nov 2026) and
+ * cross-checked against the live repos at github.com/Adhrit-Verma. Where a
+ * repo and the resume disagree, the repo wins — it is the artifact a reader
+ * can actually go and verify.
+ *
+ * Positioning: backend ownership is the spine, GenAI is the specialism. The
+ * site and the resume must tell a recruiter the same story.
  *
  * Projects live in projects.ts.
- *
- * Known divergence: Contrast's suite is 72 tests in the repo; both resume PDFs
- * still say 68. This file uses 72.
  */
 export const LINKEDIN = "https://www.linkedin.com/in/adhrit-verma/";
 export const GITHUB = "https://github.com/Adhrit-Verma";
 
 export const identity = {
   name: "Adhrit Verma",
-  handle: "ADHRIT_VERMA",
-  role: "AI Software Engineer",
-  tagline: "Python · LLMs · RAG · MCP · React",
-  stack: ["LangGraph", "RAG", "MCP", "Python"],
-  location: "Bengaluru, India",
+  handle: "A.VERMA",
+  role: "Backend Engineer",
+  specialism: "GenAI Systems",
+  tagline: "Python · FastAPI · PostgreSQL · LLM systems",
+  stack: ["FastAPI", "PostgreSQL", "LangGraph", "MCP"],
+  location: "Patna, India",
+  openTo: "Bengaluru or remote",
   email: "adhrit007@gmail.com",
   phone: "+91 90971 48424",
   employer: "Newru Technologies",
   since: "SEP 2023",
 };
 
-/** ctOS-profiler readout. Every number traces to a resume line or a live repo. */
+/**
+ * The spine of the site: these systems run unsupervised. Every line here is a
+ * thing that happens with nobody watching, and every one traces to a repo.
+ */
+export const thesis =
+  "Aviatrack enforces DGCA duty rules at 3am. Jimmy's whole product is the gate that decides not to interrupt you. TableFox refuses the query it shouldn't answer. Contrast re-tests its own fixes in a fresh browser before it dares call them fixed. Unattended is the hard part, and it is the part I design for.";
+
+/** The three lines a recruiter should take away in the first ten seconds. */
+export const proof = [
+  { k: "Aviatrack", v: "Airline crew ops, sole contact — in client testing" },
+  { k: "TableFox", v: "80 ms median on a 71-table, 25M-row database" },
+  { k: "Jimmy", v: "Ships as a signed installer, updates itself" },
+];
+
+/** Title-block figures. Every number traces to a resume line or a live repo. */
 export const stats = [
-  { label: "Years in production", value: 3, prefix: "", suffix: "", note: "Since Sep 2023" },
-  { label: "Production AI systems", value: 3, prefix: "", suffix: "", note: "Contrast · ClauseGuard · TableFox" },
-  { label: "Tests across those pipelines", value: 162, prefix: "", suffix: "", note: "72 + 23 + 67, all passing" },
-  { label: "Agent token usage cut", value: 29, prefix: "−", suffix: "%", note: "TableFox vs. full-schema baseline" },
+  {
+    label: "Years in production",
+    value: 3,
+    prefix: "",
+    suffix: "",
+    note: "Sole in-house developer since Sep 2023",
+  },
+  {
+    label: "Systems owned end to end",
+    value: 7,
+    prefix: "",
+    suffix: "",
+    note: "2 client platforms · 5 shipped projects",
+  },
+  {
+    label: "Tests across those systems",
+    value: 337,
+    prefix: "",
+    suffix: "",
+    note: "175 + 72 + 67 + 23, all passing",
+  },
+  {
+    label: "Schema retrieval accuracy",
+    value: 97,
+    prefix: "",
+    suffix: "%",
+    note: "TableFox: needed tables in the top 6, 71-table / 25M-row DB",
+  },
 ];
 
 export const summary =
-  "AI Software Engineer with 3 years of production experience across Python, JavaScript/TypeScript (React), and applied Generative AI. Comfortable owning AI-integrated systems end to end: architecture, agent orchestration, retrieval design, and production delivery on cloud infrastructure. Architected Contrast, a LangGraph-orchestrated multi-agent pipeline with a RAG grounding layer; built ClauseGuard, a multi-agent contract-review system with hybrid keyword + semantic retrieval; and built TableFox, exposing PostgreSQL to AI agents via an MCP (Model Context Protocol) server.";
+  "Backend-focused software engineer with 3 years at Newru Technologies as the only in-house developer, owning products from design to deployment: REST APIs, database schemas, RBAC, GitLab CI/CD and VPS hosting. Built an airline crew-operations platform now in client testing, and the company's HR platform. Outside that, builds systems that run unattended — a read-only PostgreSQL MCP server, a local-first Windows assistant that ships as a signed installer and updates itself, and a multi-agent contract-review API.";
 
 export const profileTraits = [
-  { k: "Discipline", v: "AI systems, backend-first" },
-  { k: "Specialism", v: "Agent orchestration · retrieval design" },
+  { k: "Discipline", v: "Backend — APIs, schemas, delivery" },
+  { k: "Specialism", v: "LLM systems · retrieval · MCP" },
   { k: "Field posture", v: "Sole technical contact, 2+ yrs" },
   { k: "Domain", v: "Airline ops · HR · compliance" },
-  { k: "Mode of operation", v: "Owns systems end-to-end" },
+  { k: "Mode of operation", v: "Owns systems end to end" },
 ];
 
 export const skillModules = [
   {
-    id: "GENAI",
-    title: "AI / ML / GenAI",
-    items: [
-      "Large Language Models",
-      "LangChain",
-      "LangGraph",
-      "RAG",
-      "Hybrid retrieval",
-      "MCP",
-      "AI agents",
-      "Multi-agent orchestration",
-      "Prompt engineering",
-    ],
-  },
-  {
     id: "LANG",
     title: "Languages",
-    items: ["Python", "JavaScript", "TypeScript", "SQL"],
+    items: ["Python", "JavaScript (ES6+)", "TypeScript", "SQL", "Kotlin"],
   },
   {
     id: "BACK",
     title: "Backend",
-    items: ["FastAPI", "Node.js", "Express.js", "REST APIs", "RBAC"],
+    items: [
+      "FastAPI",
+      "Flask",
+      "Pydantic",
+      "Node.js",
+      "Express.js",
+      "REST API design",
+      "OAuth",
+      "RBAC",
+      "Audit logging",
+    ],
   },
   {
     id: "DATA",
-    title: "Data & Vector",
+    title: "Databases",
     items: [
-      "PostgreSQL",
+      "PostgreSQL (schema design, query optimization)",
+      "SQLite (FTS5)",
       "MongoDB",
       "Redis",
-      "SQLite",
-      "Local embeddings (Ollama)",
-      "Schema design",
-      "Query optimization",
+      "FAISS",
+    ],
+  },
+  {
+    id: "INFRA",
+    title: "DevOps & Cloud",
+    items: [
+      "Docker",
+      "Git",
+      "GitLab CI/CD",
+      "Linux/VPS deployment",
+      "pytest",
+      "AWS (Lambda, S3, DynamoDB)",
+      "Cloudflare Workers",
+    ],
+  },
+  {
+    id: "GENAI",
+    title: "GenAI",
+    items: [
+      "LLM APIs (Claude, Gemini, NVIDIA)",
+      "RAG",
+      "Embeddings",
+      "Hybrid search",
+      "LangGraph",
+      "MCP",
+      "Ollama",
     ],
   },
   {
     id: "FRNT",
-    title: "Frontend",
-    items: ["React.js", "Next.js", "HTML5", "CSS"],
+    title: "Frontend & Mobile",
+    items: ["React.js", "Next.js", "HTML5", "CSS3", "Jetpack Compose"],
   },
   {
-    id: "INFRA",
-    title: "Cloud & Delivery",
-    items: ["AWS Lambda", "S3", "DynamoDB", "Docker", "GitLab CI/CD", "Git"],
+    id: "LEARN",
+    title: "Familiar / learning",
+    items: ["Apache Kafka", "RabbitMQ"],
   },
 ];
 
 export const experience = [
   {
     org: "Newru Technologies Pvt. Ltd.",
-    role: "Software Engineer (Sole Engineer)",
+    role: "Software Engineer (sole developer)",
     period: "Sep 2023 – Present",
     location: "Bengaluru, India",
-    stack: [
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
-      "Python",
-      "React.js",
-      "GitLab CI/CD",
-    ],
+    stack: ["Python", "Node.js", "React.js", "SQL", "GitLab CI/CD"],
     missions: [
       {
         code: "AVTK",
         name: "Aviatrack",
-        subtitle: "Airline Crew & Operations Management Platform",
+        subtitle: "Airline Crew & Operations Platform — aviation client",
         log: [
-          "Retained directly by the end client as sole technical point of contact after the engagement structure changed — owning requirements, architecture, delivery, and production support independently for 2+ years.",
-          "Embedded directly with airline operations stakeholders to design deployments, troubleshoot issues, and translate undocumented workflows into a production platform delivering more than 90% of core operational needs.",
-          "Delivered more than 90% of Aviatrack's core operational workflows — flight planning, crew assignment, PIC/SIC allocation, duty-time calculations, document expiry tracking, and reporting.",
-          "Built REST APIs and Python/Node.js data-processing pipelines to automate multi-leg crew scheduling, validation rules, and exception handling, cutting recurring flight-planning effort by 40–50%.",
-          "Encoded five DGCA regulatory compliance checks into enforced system rules (flight duty period, flight time, weekly rest, crew qualifications, document validity), lowering manual review errors by more than 30%.",
+          "Built flight planning, PIC/SIC crew assignment, multi-leg execution, and crew qualification and document-expiry checks.",
+          "Turned DGCA rules into numeric checks, with the flight-duty-period logic co-built with the client, cutting manual review errors by over 30%.",
+          "Own the database, access control, CI/CD and VPS deployment as the client's sole technical point of contact.",
+          "Now in client testing.",
         ],
       },
       {
         code: "HRMW",
-        name: "HRM Web Application",
-        subtitle: "HR & Employee Management System",
+        name: "HRM Platform",
+        subtitle: "HR & Employee Management",
         log: [
-          "Directed backend and full-stack delivery of two role-specific portals (HR, Employee) built with React.js and Node.js, covering records, attendance, leave, compensation, payroll documents, onboarding, training, and device tracking.",
-          "Reengineered PostgreSQL schemas, indexes, and queries to accelerate response times and eliminate recurring data-integrity defects.",
-          "Cut manual follow-up across 5 recurring HR workflows by automating approvals, email notifications, document verification, attendance, and leave tracking.",
-          "Strengthened security via RBAC, audit logging, secure session handling, and 2FA-ready flows — improving access control and traceability.",
+          "Built the company's HRM end to end: employee records, attendance, leave, salary/CTC, appraisals and payslips.",
+          "Designed RBAC for HR, employee and approver roles, with audit logs, 2FA-ready sessions and approval workflows.",
+          "Reengineered PostgreSQL schemas, indexes and queries to cut response times and eliminate recurring data-integrity defects.",
+        ],
+      },
+      {
+        code: "AUTO",
+        name: "Automation & Team",
+        subtitle: "Internal tooling and interns",
+        log: [
+          "Built and maintain a PowerPoint automation script for a US-based stakeholder, cutting an estimated 70% of manual slide editing.",
+          "Direct rotating college interns building automation scripts and internal portals.",
         ],
       },
     ],
@@ -145,9 +202,9 @@ export const credentials = [
   {
     kind: "Education",
     title: "Master of Computer Applications (MCA)",
-    detail: "In Progress",
+    detail: "Expected 2028",
     org: "Sikkim Manipal University — Online",
-    place: "4 semesters, Fall 2026 intake",
+    place: "",
     period: "2026 – 2028",
   },
   {
@@ -160,8 +217,8 @@ export const credentials = [
   },
   {
     kind: "Certification",
-    title: "Certificate Course: Machine Learning & Data Science",
-    detail: "",
+    title: "Machine Learning & Data Science",
+    detail: "Certificate course",
     org: "IIT Guwahati",
     place: "",
     period: "Jan 2025 – Oct 2025",
@@ -175,10 +232,10 @@ export const endpoints = [
   { label: "GitHub", value: "@Adhrit-Verma", href: GITHUB, proto: "HTTPS" },
 ];
 
-/** The record page's chapters — the rail in Nav.tsx jumps between these. */
+/** The record page's sections — the rail in Nav.tsx jumps between these. */
 export const chapters = [
   { id: "profile", index: "01", label: "Profile" },
   { id: "access", index: "02", label: "Toolkit" },
-  { id: "caselog", index: "03", label: "Case Log" },
+  { id: "caselog", index: "03", label: "Experience" },
   { id: "creds", index: "04", label: "Credentials" },
 ];

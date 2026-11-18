@@ -1,141 +1,145 @@
-"use client";
+import Link from "next/link";
+import { Anno } from "@/components/sheet";
+import {
+  GITHUB,
+  LINKEDIN,
+  credentials,
+  endpoints,
+  identity,
+  profileTraits,
+  skillModules,
+  summary,
+} from "@/lib/resume";
 
-import { credentials, identity, profileTraits, skillModules, summary } from "@/lib/resume";
-import { Chapter, ChapterHeader, Pill, ScanPanel, Stencil } from "./hud";
-
-/* ------------------------------------------------------------------ 01 PROFILE */
+/* ---------------------------------------------------------------- */
 
 export function Profile() {
   return (
-    <Chapter id="profile">
-      <ChapterHeader
-        id="profile-title"
-        index="01"
-        label="Profile"
-        title="Subject Summary"
-        meta="SOURCE: RESUME + PUBLIC REPOS"
-      />
+    <section id="profile" aria-labelledby="profile-h" className="scroll-mt-20">
+      <Anno index="01" tone="signal">
+        Profile
+      </Anno>
+      <h2 id="profile-h" className="mt-7 text-[clamp(2.4rem,7vw,5rem)] text-graphite">
+        {identity.name}
+      </h2>
+      <p className="anno mt-5 text-blueprint">
+        {identity.role} · {identity.specialism}
+      </p>
+      <p className="mt-8 max-w-3xl text-lg leading-relaxed text-lead">{summary}</p>
 
-      <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
-        <ScanPanel className="glass p-6 sm:p-8">
-          <p data-stagger className="text-lg leading-relaxed text-ink sm:text-xl sm:leading-relaxed">
-            {summary}
-          </p>
-        </ScanPanel>
-
-        <ScanPanel className="self-start glass p-6" tone="signal" sweep={false}>
-          <p data-stagger className="chrome mb-5 text-signal">
-            Behavioral Read
-          </p>
-          <dl className="space-y-4">
-            {profileTraits.map((t) => (
-              <div key={t.k} data-stagger className="border-b border-line pb-3 last:border-0">
-                <dt className="chrome text-dim">{t.k}</dt>
-                <dd className="mt-1.5 font-mono text-sm text-ink">{t.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </ScanPanel>
-      </div>
-    </Chapter>
+      <dl className="mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+        {profileTraits.map((t) => (
+          <div key={t.k} className="wash px-5 py-5">
+            <dt className="anno-sm text-lead">{t.k}</dt>
+            <dd className="mt-2 font-mono text-sm text-graphite">{t.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
-/* ------------------------------------------------------------------- 02 ACCESS */
+/* ---------------------------------------------------------------- */
 
 export function AccessPanel() {
   return (
-    <Chapter id="access" className="overflow-hidden">
-      <Stencil className="absolute -right-2 top-10 -rotate-3">{"// TOOLKIT"}</Stencil>
-
-      <ChapterHeader
-        id="access-title"
-        index="02"
-        label="Toolkit"
-        title="Unlocked Modules"
-        meta={`${skillModules.length} MODULES · ${skillModules.reduce((n, m) => n + m.items.length, 0)} ENTRIES`}
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="access" aria-labelledby="access-h" className="mt-24 scroll-mt-20">
+      <Anno index="02" tone="blueprint">
+        Toolkit
+      </Anno>
+      <h2 id="access-h" className="mt-6 text-[clamp(1.8rem,4.5vw,3rem)] text-graphite">
+        What I build with
+      </h2>
+      <div className="mt-10 grid gap-px md:grid-cols-2">
         {skillModules.map((m) => (
-          <ScanPanel key={m.id} className="group glass p-5 transition-colors hover:bg-panel-hi/60">
-            <div data-stagger className="mb-4 flex items-baseline justify-between border-b border-line pb-3">
-              <span className="chrome text-scan">{m.id}</span>
-              <span className="chrome tabnum text-dim">
-                <span data-count={m.items.length}>{m.items.length}</span> ENTRIES
-              </span>
+          <div key={m.id} className="wash px-6 py-6">
+            <div className="flex items-baseline gap-3">
+              <span className="anno-sm fig text-lead">{m.id}</span>
+              <h3 className="anno text-graphite">{m.title}</h3>
             </div>
-            <h3 data-stagger className="mb-4 text-xl font-semibold uppercase tracking-wide text-ink">
-              {m.title}
-            </h3>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="mt-5 flex flex-wrap gap-2">
               {m.items.map((it) => (
-                <li key={it} data-stagger>
-                  <span className="inline-block border border-line px-2 py-1 font-mono text-[11px] text-dim transition-colors group-hover:border-line-hot group-hover:text-ink">
-                    {it}
-                  </span>
+                <li
+                  key={it}
+                  className="border border-rule px-2.5 py-1.5 font-mono text-xs text-lead"
+                >
+                  {it}
                 </li>
               ))}
             </ul>
-          </ScanPanel>
+          </div>
         ))}
       </div>
-    </Chapter>
+    </section>
   );
 }
 
-/* -------------------------------------------------------------- 05 CREDENTIALS */
+/* ---------------------------------------------------------------- */
 
 export function Credentials() {
   return (
-    <Chapter id="creds">
-      <ChapterHeader
-        id="creds-title"
-        index="04"
-        label="Credentials"
-        title="Verified Records"
-        meta="3 RECORDS ON FILE"
-      />
-
-      <div className="space-y-4">
+    <section id="creds" aria-labelledby="creds-h" className="mt-24 scroll-mt-20">
+      <Anno index="04" tone="blueprint">
+        Credentials
+      </Anno>
+      <h2 id="creds-h" className="mt-6 text-[clamp(1.8rem,4.5vw,3rem)] text-graphite">
+        Education and certification
+      </h2>
+      <ul className="mt-10 space-y-px">
         {credentials.map((c) => (
-          <ScanPanel key={c.title} className="glass p-6 sm:p-8">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <div data-stagger className="mb-3 flex flex-wrap items-center gap-2">
-                  <Pill tone="scan">{c.kind}</Pill>
-                  {c.detail && <Pill tone="signal">{c.detail}</Pill>}
-                </div>
-                <h3 data-stagger className="text-2xl font-semibold uppercase tracking-wide sm:text-3xl">
-                  {c.title}
-                </h3>
-                <p data-stagger className="mt-2 max-w-2xl text-sm text-dim">
-                  {c.org}
-                  {c.place && ` — ${c.place}`}
-                </p>
-              </div>
-              <p data-stagger className="chrome shrink-0 tabnum text-signal-soft">
-                {c.period}
-              </p>
-            </div>
-          </ScanPanel>
+          <li
+            key={c.title}
+            className="wash grid gap-x-6 gap-y-2 px-6 py-6 md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-baseline"
+          >
+            <span className="anno-sm text-lead">{c.kind}</span>
+            <span className="min-w-0">
+              <span className="block font-display text-xl text-graphite">{c.title}</span>
+              <span className="mt-1.5 block text-sm text-lead">
+                {c.org}
+                {c.place ? ` · ${c.place}` : ""}
+                {c.detail ? ` · ${c.detail}` : ""}
+              </span>
+            </span>
+            <span className="anno fig whitespace-nowrap text-blueprint">{c.period}</span>
+          </li>
         ))}
-      </div>
-    </Chapter>
+      </ul>
+    </section>
   );
 }
 
-/* ------------------------------------------------------------------- footer */
+/* ---------------------------------------------------------------- */
 
 export function Footer() {
   return (
-    <footer className="relative mx-auto mt-16 w-full max-w-6xl px-5 pb-10 sm:px-8">
-      <Stencil className="absolute -top-12 left-4 rotate-1 text-[clamp(1.6rem,5vw,3.4rem)] sm:left-7">
-        STAY DEDSEC
-      </Stencil>
-      <div className="chrome relative flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-dim">
-        <span>© {new Date().getFullYear()} {identity.name}</span>
-        <span>Session closed — no data retained</span>
+    <footer className="border-t border-rule">
+      <div className="mx-auto grid w-full max-w-[1600px] gap-8 px-5 py-12 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div>
+          <p className="font-mono text-sm tracking-[0.14em] text-graphite">{identity.handle}</p>
+          <p className="anno mt-3">
+            {identity.role} · {identity.location} · open to {identity.openTo}
+          </p>
+          <p className="anno mt-5 text-lead">
+            Drawn in Next.js. No analytics, no trackers, no cookies.
+          </p>
+        </div>
+        <nav aria-label="Elsewhere" className="flex flex-wrap gap-2">
+          {endpoints.map((e) => (
+            <a
+              key={e.label}
+              href={e.href}
+              className="pill pill-ghost"
+              {...(e.href === LINKEDIN || e.href === GITHUB
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              {e.label}
+            </a>
+          ))}
+          <Link href="/work" className="pill pill-ghost">
+            Systems
+          </Link>
+        </nav>
       </div>
     </footer>
   );

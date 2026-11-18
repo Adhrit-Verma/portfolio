@@ -1,22 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
-import CtosCursor from "@/components/CtosCursor";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import Nav from "@/components/Nav";
-import SmoothScroll from "@/components/SmoothScroll";
-import WorldMount from "@/components/world/WorldMount";
-import { AnimationGate } from "@/components/pop";
 import { Footer } from "@/components/chapters";
+import { identity } from "@/lib/resume";
 import "./globals.css";
 
 // Pairing rationale lives in design-system.md §2.
-// Poster face for the giant kinetic type — condensed street-poster weight.
-const anton = Anton({
+// A precise grotesque for headings — real character in the digits and the `g`,
+// and it holds at 12rem and at 1rem.
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
+  variable: "--font-grotesk",
   display: "swap",
 });
 
+// Everything a draughtsman would hand-letter: dimensions, callouts, title blocks.
 const jbmono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jbmono",
@@ -29,16 +27,18 @@ const inter = Inter({
   display: "swap",
 });
 
+const TITLE = `${identity.name} — ${identity.role}`;
+const DESCRIPTION =
+  "Backend engineer, 3 years as the only in-house developer: REST APIs, PostgreSQL schemas, RBAC, CI/CD and VPS delivery — plus LLM systems that run unattended. Aviatrack, TableFox, Jimmy, Contrast, ClauseGuard, LookOut.";
+
 export const metadata: Metadata = {
   // Netlify sets URL at build time; OG images need it to resolve absolutely.
   metadataBase: new URL(process.env.URL ?? "http://localhost:3000"),
-  title: "Adhrit Verma — AI Software Engineer",
-  description:
-    "ctOS-style dossier for Adhrit Verma: AI software engineer building LangGraph multi-agent pipelines, RAG retrieval, and MCP servers — Jimmy, Contrast, ClauseGuard and TableFox.",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "Adhrit Verma — AI Software Engineer",
-    description:
-      "Python · LLMs · RAG · MCP · React. Three production AI systems, on file.",
+    title: TITLE,
+    description: `${identity.tagline}. Seven systems owned end to end.`,
     type: "profile",
     images: ["/og/home.jpg"],
   },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E0C0B",
+  themeColor: "#0B0C0E",
   colorScheme: "dark",
 };
 
@@ -54,15 +54,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${jbmono.variable} ${inter.variable} h-full antialiased`}
+      className={`${grotesk.variable} ${jbmono.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <SmoothScroll />
-        <WorldMount />
-        <AnimationGate />
-        <CtosCursor />
+        <a
+          href="#main"
+          className="anno sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-signal focus:px-4 focus:py-3 focus:text-ground"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <main id="main" tabIndex={-1} className="relative z-10 outline-none">
+        <main id="main" tabIndex={-1} className="relative outline-none">
           {children}
         </main>
         <Footer />

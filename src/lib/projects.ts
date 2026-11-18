@@ -1,7 +1,10 @@
 /**
  * Every project on the site. Facts come from each repo's README at
- * github.com/Adhrit-Verma (read Sep 2026); where a resume line and a README
+ * github.com/Adhrit-Verma (read Nov 2026); where a resume line and a README
  * disagree, the README wins — it's what a reader can go and check.
+ *
+ * LookOut has no public repo (signed APK only), so its facts come from the
+ * project's own PLAN.md and its site at lookoutapp.pages.dev.
  *
  * `flow` feeds both the dossier's written steps and the 3D pipeline formation
  * the camera travels (world/formations.ts), so the two can never disagree.
@@ -69,9 +72,9 @@ export const projects: Project[] = [
     slug: "jimmy",
     code: "JMMY",
     name: "Jimmy",
-    kind: "Always-on ambient assistant for Windows 11",
+    kind: "Local-first ambient assistant for Windows 11",
     year: "2026",
-    status: "5 / 5 STAGES",
+    status: "SHIPPED v1.0.6",
     tier: "featured",
     hook: "Remembers what you saw and heard, answers when you ask, and otherwise stays quiet.",
     problem:
@@ -104,6 +107,16 @@ export const projects: Project[] = [
         title: "Asks back",
         text: "“What's this?” could mean the screen now or one from last week — so it asks, then waits for a spoken answer. No wake word needed for the reply.",
       },
+      {
+        icon: "box",
+        title: "Ships like a product",
+        text: "A signed Windows installer that brings its own Python and models, checks its own SHA-256, and updates itself with 0.5 MB patches. CI builds it on a clean VM and tests the install path on another.",
+      },
+      {
+        icon: "gate",
+        title: "Guards are code, not prompts",
+        text: "Once it can click, on-screen text is exactly where an injection would hide. A policy layer in code judges every action, whatever model proposed it — and after each action, code verifies the result rather than trusting the model's word.",
+      },
     ],
     tech: [
       { name: "Python 3.12", role: "Capture loop, store, trigger gate" },
@@ -112,14 +125,16 @@ export const projects: Project[] = [
       { name: "SQLite + FTS5", role: "History and keyword search" },
       { name: "bge-m3 (Ollama)", role: "Local meaning search" },
       { name: "qwen2.5:3b (Ollama)", role: "Yes/no card decisions" },
-      { name: "NVIDIA Nemotron", role: "Optional spoken answers" },
+      { name: "Gemini / NVIDIA", role: "Spoken answers and agent steps" },
       { name: "Electron + React", role: "Click-through overlay" },
+      { name: "Inno Setup + CI", role: "Signed installer, self-updating" },
+      { name: "MCP", role: "Read-only recall for Claude Desktop" },
     ],
     metrics: [
-      { k: "Build stages shipped", v: "5/5", count: 5 },
-      { k: "Assert-based checks", v: "59", count: 59 },
+      { k: "Assert-based checks", v: "175", count: 175 },
+      { k: "Decisions written down", v: "52", count: 52 },
+      { k: "Spoken-command accuracy", v: "95%" },
       { k: "Card ceiling", v: "4/hr" },
-      { k: "Storage per hour", v: "25.8MB" },
     ],
     flow: {
       nodes: [
@@ -130,6 +145,16 @@ export const projects: Project[] = [
         { label: "Overlay", sub: "answer beside its evidence", hot: true },
       ],
       note: "Capture never leaves the laptop — only the evidence shown with an answer does.",
+    },
+    bench: {
+      caption:
+        "Measured on the same laptop before and after the performance and agent passes. From the repo's decision log (D38, D48).",
+      legend: { a: "After", b: "Before" },
+      rows: [
+        { k: "Spoken-command accuracy, 130 real commands", a: 95, b: 71, unit: "%" },
+        { k: "History search", a: 0.5, b: 2.8, unit: "s", lowerIsBetter: true },
+        { k: "Capture start-up", a: 2.8, b: 14.6, unit: "s", lowerIsBetter: true },
+      ],
     },
     shots: [
       {
@@ -161,9 +186,10 @@ export const projects: Project[] = [
       duration: "1:06",
     },
     limits: [
-      "The model reads text, not pixels — canvases, video and some apps' main panes aren't described yet.",
-      "No retention policy yet. Everything stays on your own disk: about 6 GB a month at 8 hours a day with 640 px thumbnails.",
+      "The vision models the free key can reach are mid-size, so a picture alone — a canvas, a video — is described less exactly than a window's text.",
+      "The installer isn't code-signed yet, so Windows shows a SmartScreen warning on first run.",
       "A face embedding is a biometric template under India's DPDP Act even if never persisted. The design shrinks that exposure substantially; it doesn't take it to zero.",
+      "The latest voice, GPU and memory upgrades are built behind flags and not yet measured on real hardware.",
     ],
     url: repo("Jimmy"),
   },
@@ -338,7 +364,7 @@ export const projects: Project[] = [
     name: "TableFox",
     kind: "PostgreSQL schema intelligence for AI agents (MCP server)",
     year: "2026",
-    status: "14 / 14 ANSWERS MATCH",
+    status: "67 / 67 ANSWERS MATCH",
     tier: "featured",
     hook: "An agent pointed at a database doesn't know the schema. Pasting the whole dump into every prompt is the usual fix — this is the better one.",
     problem:
@@ -364,7 +390,7 @@ export const projects: Project[] = [
       {
         icon: "check",
         title: "Honest benchmark",
-        text: "42 executions over a reviewed 14-task corpus against a live database, with the cases where it loses printed next to the ones where it wins.",
+        text: "70 questions × 3 runs against a deliberately messy 71-table, 25-million-row database — with the places it is still weak printed next to the places it wins.",
       },
     ],
     tech: [
@@ -377,10 +403,10 @@ export const projects: Project[] = [
       { name: "pytest", role: "67 tests" },
     ],
     metrics: [
-      { k: "Tokens per task", v: "−29%" },
-      { k: "Warm median", v: "1,200ms" },
-      { k: "Answers matching SQL", v: "14/14", count: 14 },
-      { k: "pytest tests", v: "67", count: 67 },
+      { k: "Warm median per question", v: "80ms" },
+      { k: "Needed tables in top 6", v: "96.9%" },
+      { k: "Answers identical to direct SQL", v: "67/67", count: 67 },
+      { k: "Write attempts refused", v: "17/17", count: 17 },
     ],
     flow: {
       nodes: [
@@ -395,20 +421,99 @@ export const projects: Project[] = [
     },
     bench: {
       caption:
-        "Live PostgreSQL, 38 tables, 14 tasks × 3 repeats. Tokens (with the optional context window at 16) varied under 1%; latency moved ±100 ms between runs, so treat it as approximate.",
+        "A deliberately messy 71-table, 25-million-row PostgreSQL database (10 schemas, 748 columns, 147 foreign keys, 3.9 GB), 70 questions in 10 categories, each run 3 times. The comparison is what a careful developer does without it: catalog searches, then hand-written SQL on a fresh connection. One machine; yours will vary.",
       legend: { a: "TableFox", b: "Catalog search + direct SQL" },
       rows: [
-        { k: "Warm median latency", a: 1200, b: 2396, unit: "ms", lowerIsBetter: true },
-        { k: "Mean tokens per task", a: 879, b: 1240, unit: "", lowerIsBetter: true },
+        { k: "Warm median per question", a: 80, b: 282, unit: "ms", lowerIsBetter: true },
+        { k: "95th percentile", a: 482, b: 690, unit: "ms", lowerIsBetter: true },
+        { k: "Estimated tokens per question", a: 2395, b: 2493, unit: "", lowerIsBetter: true },
       ],
     },
     shots: [],
     limits: [
-      "Cold start is slower: the first task in a new process lands around 2,683 ms against 2,396 ms. It only pulls ahead from the second task on.",
-      "Retrieval is lexical, so meaning that lives only in row values is invisible — that single miss is the 13/14 retrieval score.",
-      "Simple single-table lookups gain the least.",
+      "The token saving is now small — 2,395 against 2,493 — because the packs carry types, dates, amounts and status values. The win is speed and retrieval accuracy, not tokens.",
+      "Cold start is 2.5 s from a new process to the first answer; it only pulls ahead from the second question on.",
+      "The personal-data check recognises columns by name, so a value kept in a generically named column (an audit table's `old_value`) is not detected. Keep such tables out of the read-only user's grants.",
+      "Vague questions written by someone else reach 81% — below the 96.9% on the main set.",
     ],
     url: repo("TableFox"),
+  },
+  {
+    slug: "lookout",
+    code: "LKOT",
+    name: "LookOut",
+    kind: "Consent-based presence for two Android phones",
+    year: "2026",
+    status: "PUBLISHED v1.9",
+    tier: "featured",
+    hook: "Two paired phones sharing live status, where every sensitive request needs the other person to tap accept — and the server never sees a single readable byte.",
+    problem:
+      "Apps in this category are built the easy way: one phone reads the other's data on a schedule, the vendor holds the photos, and nobody is asked. That is the stalkerware pattern, and it is also a design failure — the interesting version is the one where consent is structural and the server is untrusted.",
+    approach:
+      "Both phones install, both grant, and every camera, call-log or live request raises a prompt the partner must accept before anything is captured. Media is encrypted on the phone that made it and decrypted only on the other one, so Firestore and Cloudflare are a relay and nothing more. Built entirely on free tiers — no paid plan, no server to run.",
+    perks: [
+      {
+        icon: "lock",
+        title: "The server holds only ciphertext",
+        text: "Each phone generates an EC P-256 pair whose private key is wrapped by an Android Keystore AES key. Both derive the same AES-256-GCM key over ECDH + HKDF-SHA256. Google and Cloudflare carry bytes they cannot read.",
+      },
+      {
+        icon: "gate",
+        title: "Consent is structural, not a setting",
+        text: "Camera and call-log requests exist only as a prompt the partner answers. Android 11+ blocks background camera anyway, so capture physically cannot start before the accept tap — the platform enforces what the design promises.",
+      },
+      {
+        icon: "bolt",
+        title: "Rings a phone that is on silent",
+        text: "A high-priority FCM data message raises a full-screen intent and plays on the alarm stream. The push server is a Cloudflare Worker, because Firebase Cloud Functions needs a paid plan and this had to cost nothing.",
+      },
+      {
+        icon: "cam",
+        title: "Live camera without a TURN server",
+        text: "WebRTC needs TURN, and free TURN does not exist. Instead a Durable Object relays encrypted WebP frames at about 6 fps, skipping frames that did not change — worse than WebRTC, and the only version that ships on a free tier.",
+      },
+      {
+        icon: "eye",
+        title: "Geofences that help rather than watch",
+        text: "Places read as “At Home since 7:40 PM”, not coordinates. Arrival needs a 2-minute dwell, leaving needs a clearly-outside fix, and the same alert never repeats within 20 minutes — tuned so it cannot become a surveillance feed.",
+      },
+    ],
+    tech: [
+      { name: "Kotlin + Jetpack Compose", role: "The whole app, no image assets" },
+      { name: "Firebase Auth + Firestore", role: "Pairing and realtime sync" },
+      { name: "Cloudflare Workers", role: "Push and the live-frame Durable Object" },
+      { name: "Android Keystore", role: "Wraps each phone's private key" },
+      { name: "ECDH P-256 + HKDF", role: "Shared AES-256-GCM key" },
+      { name: "WorkManager", role: "Periodic status upload" },
+      { name: "Play services geofencing", role: "Places, arrival and leaving" },
+      { name: "JUnit", role: "Crypto and usage unit tests" },
+    ],
+    metrics: [
+      { k: "Published version", v: "v1.9" },
+      { k: "Kotlin source files", v: "22", count: 22 },
+      { k: "Monthly server cost", v: "₹0" },
+      { k: "Live relay", v: "~6 fps" },
+    ],
+    flow: {
+      nodes: [
+        { label: "Ask", sub: "a request doc is written" },
+        { label: "Push", sub: "Cloudflare Worker · high-priority FCM" },
+        { label: "Consent", sub: "partner taps accept, every time", hot: true },
+        { label: "Capture", sub: "foreground service · CameraX" },
+        { label: "Encrypt", sub: "AES-256-GCM on the phone", hot: true },
+        { label: "Relay", sub: "deleted once both phones have it" },
+      ],
+      note: "Nothing is captured before the accept, and nothing readable ever reaches a server.",
+    },
+    shots: [],
+    limits: [
+      "Android only. None of the ringing, call-log, camera or wallpaper features are possible on iOS.",
+      "Reading the call log puts it under Google's restricted-permission and stalkerware policies, so it is distributed as a signed APK rather than through the Play Store.",
+      "The vault has no cloud backup by design — a reinstalled phone starts empty with new keys, and undelivered moments can no longer be decrypted.",
+      "OEM battery managers (Xiaomi, Oppo, Vivo, Samsung) stop background sync unless the user grants a battery-optimization exemption; the app has to ask, and can only ask.",
+      "Not yet seen live: a real geofence enter/exit, and end-to-end encryption running between two phones both on the latest build.",
+    ],
+    url: "https://lookoutapp.pages.dev",
   },
   {
     slug: "gdc",

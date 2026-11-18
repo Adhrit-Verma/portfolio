@@ -1,35 +1,39 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DEDSEC DOSSIER — tokens. Source of truth: design-system.md
+   DRAFT — tokens. Source of truth: design-system.md
+   Three inks on one ground. Do not add a fourth.
    ============================================================ */
 @theme {
-  --color-void: #0e0c0b;
-  --color-panel: #15120f;
-  --color-panel-hi: #1c1815;
-  --color-line: #2b2724;
-  --color-line-hot: #3f3833;
-  --color-ink: #ede9e3;
-  --color-dim: #a39c94;
-  --color-signal: #ff6b1a;
-  --color-signal-soft: #ff9552;
-  --color-scan: #4fe3d6;
-  --color-alert: #ff2e88;
-  --color-hot: #ff2e88;
-  --color-acid: #ffd23f;
+  --color-ground: #0b0c0e;
+  --color-ground-hi: #111317;
+  --color-rule: #22262c;
+  --color-rule-hi: #343a42;
+  --color-graphite: #e6e8ec;
+  --color-lead: #9ba3ae;
+  --color-blueprint: #4da3ff;
+  --color-signal: #ff7a1a;
+  --color-revision: #ff4d4d;
 
-  --font-poster: var(--font-anton), Impact, "Arial Narrow", sans-serif;
-  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 
-  --ease-hud: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-snap: cubic-bezier(0.6, 0, 0.2, 1);
+  /* §4: two easings only. Arriving, and leaving. */
+  --ease-in-draft: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-draft: cubic-bezier(0.6, 0, 0.2, 1);
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+    /* §5: derived rings — never a second hard-coded palette. */
+    --ring-soft: color-mix(in srgb, var(--color-graphite) 20%, var(--color-rule));
+    --ring-active: color-mix(in srgb, var(--color-graphite) 45%, var(--color-rule));
+    /* §3: the three line weights, so SVG and CSS agree. */
+    --lw-construction: 0.75;
+    --lw-visible: 1.25;
+    --lw-cut: 2;
   }
 
   html {
@@ -37,8 +41,8 @@
   }
 
   body {
-    background-color: var(--color-void);
-    color: var(--color-ink);
+    background-color: var(--color-ground);
+    color: var(--color-graphite);
     font-family: var(--font-sans);
     overflow-x: clip;
     font-synthesis-weight: none;
@@ -46,11 +50,11 @@
 
   ::selection {
     background: var(--color-signal);
-    color: var(--color-void);
+    color: var(--color-ground);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-scan);
+    outline: 2px solid var(--color-blueprint);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -59,368 +63,214 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.92;
     text-wrap: balance;
   }
-}
 
-@layer components {
-  /* --- texture: circuit grid + vignette. decorative, never over text --- */
-  .circuit-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--color-line) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 55%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 78%);
-  }
-
-  .scanlines {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      rgba(237, 233, 227, 0.055) 0px,
-      rgba(237, 233, 227, 0.055) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  }
-
-  /* --- chrome: the mono label that sits above every block --- */
-  .chrome {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  /* --- stencil: WD2's street-art layer. sparse. --- */
-  .stencil {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-signal) 45%, transparent);
-  }
-
-  /* --- the glitch cut. ~180ms. transition only. --- */
-  .glitch-cut {
-    animation: glitch-cut 0.18s steps(3, end) var(--ease-snap) both;
-  }
-
-  .glitch-text {
-    position: relative;
-  }
-  .glitch-text[data-glitching="true"]::before,
-  .glitch-text[data-glitching="true"]::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    clip-path: inset(0 0 55% 0);
-  }
-  .glitch-text[data-glitching="true"]::before {
-    color: var(--color-alert);
-    transform: translate3d(-2px, -1px, 0);
-  }
-  .glitch-text[data-glitching="true"]::after {
-    color: var(--color-scan);
-    transform: translate3d(2px, 1px, 0);
-    clip-path: inset(58% 0 0 0);
-  }
-
-  /* --- the cyan sweep that crosses a scan box --- */
-  .sweep {
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in srgb, var(--color-scan) 42%, transparent),
-      transparent
-    );
-  }
-
-  .caret::after {
-    content: "";
-    display: inline-block;
-    width: 0.55em;
-    height: 1em;
-    margin-left: 0.15em;
-    translate: 0 0.12em;
-    background: var(--color-signal);
-    animation: blink 1s steps(2, end) infinite;
-  }
-
-  .tabnum {
+  /* §6: a figure mid-count must never reflow or misread. */
+  .fig {
     font-variant-numeric: tabular-nums;
   }
 }
 
-@keyframes glitch-cut {
-  0% {
-    transform: translate3d(-6px, 0, 0) skewX(4deg);
-    filter: saturate(2.5);
-  }
-  40% {
-    transform: translate3d(5px, 0, 0) skewX(-3deg);
-  }
-  100% {
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 @layer components {
-  /* `unlock` hover: the card re-sweeps under the pointer. CSS-only so it never
-     races the GSAP scroll timeline that owns the same element. */
-  .hover-sweep::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 5rem;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in srgb, var(--color-scan) 45%, transparent),
-      transparent
-    );
-  }
-  .hover-sweep:hover::after {
-    animation: sweep-down 0.75s var(--ease-hud) 1;
-  }
-}
-
-@keyframes sweep-down {
-  0% {
-    opacity: 0.9;
-    transform: translateY(-100%);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(340%);
-  }
-}
-
-@layer components {
-  /* --- ctOS targeting reticle (CtosCursor.tsx) --- */
-  .ctos-cursor,
-  .ctos-cursor * {
-    cursor: none !important;
+  /* ----------------------------------------------------------
+     Annotation — everything a draughtsman would hand-letter.
+     ---------------------------------------------------------- */
+  .anno {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-lead);
   }
 
-  .ctos-dot {
-    background: var(--color-signal);
+  .anno-sm {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
-  .ctos-reticle::before {
+  /* ----------------------------------------------------------
+     The sheet grid. Decorative, never under text.
+     A drawing's underlay: fine squares, heavier every fifth.
+     ---------------------------------------------------------- */
+  .sheet-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-rule) 85%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-rule) 85%, transparent) 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in srgb, var(--color-rule) 40%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-rule) 40%, transparent) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+  }
+
+  /* ----------------------------------------------------------
+     §5 Surface — tone step, not an outline.
+     ---------------------------------------------------------- */
+  .wash {
+    background-color: color-mix(in srgb, var(--color-graphite) 4%, transparent);
+    transition: background-color 150ms var(--ease-in-draft);
+  }
+  .wash-hover:hover {
+    background-color: color-mix(in srgb, var(--color-graphite) 7%, transparent);
+  }
+
+  /* A borderless round wash behind an icon (Unsloth's icon disc). */
+  .disc {
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-graphite) 8%, transparent);
+  }
+
+  /* ----------------------------------------------------------
+     A true frame: the sheet border and the title block only.
+     Hairline is a masked gradient edge — bright top-left, clear
+     bottom-right. Ported from React Bits' SpotlightCard.
+     ---------------------------------------------------------- */
+  .framed {
+    position: relative;
+    isolation: isolate;
+  }
+  .framed::before {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0;
-    background: color-mix(in srgb, var(--color-scan) 7%, transparent);
-    transition: opacity 0.25s var(--ease-hud);
+    z-index: 1;
+    pointer-events: none;
+    padding: 1.25px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-graphite) 26%, transparent) 0%,
+      color-mix(in srgb, var(--color-rule) 90%, transparent) 42%,
+      color-mix(in srgb, var(--color-rule) 55%, transparent) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
 
-  .ctos-bracket {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-color: var(--color-ink);
-    transition: border-color 0.25s var(--ease-hud);
-  }
-  .ctos-bracket-tl {
-    left: 0;
-    top: 0;
-    border-left: 1.5px solid;
-    border-top: 1.5px solid;
-  }
-  .ctos-bracket-tr {
-    right: 0;
-    top: 0;
-    border-right: 1.5px solid;
-    border-top: 1.5px solid;
-  }
-  .ctos-bracket-bl {
-    left: 0;
-    bottom: 0;
-    border-left: 1.5px solid;
-    border-bottom: 1.5px solid;
-  }
-  .ctos-bracket-br {
-    right: 0;
-    bottom: 0;
-    border-right: 1.5px solid;
-    border-bottom: 1.5px solid;
-  }
-
-  .ctos-readout {
-    position: absolute;
-    left: 0;
-    top: 100%;
-    margin-top: 9px;
-    padding: 4px 7px;
+  /* ----------------------------------------------------------
+     Controls. Pill only when it is an action (§5).
+     ---------------------------------------------------------- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
     font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1;
-    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--color-scan);
-    /* The reticle can lock anywhere, so the readout carries its own ground
-       rather than landing unreadably on whatever is behind it. */
-    background: color-mix(in srgb, var(--color-void) 92%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-scan) 32%, transparent);
-    opacity: 0;
-    transform: translateY(-5px);
+    padding: 0.625rem 1.125rem;
     transition:
-      opacity 0.2s var(--ease-hud),
-      transform 0.2s var(--ease-hud);
+      background-color 150ms var(--ease-in-draft),
+      color 150ms var(--ease-in-draft),
+      transform 150ms var(--ease-in-draft);
+  }
+  .pill-primary {
+    background: var(--color-signal);
+    color: var(--color-ground);
+    font-weight: 500;
+  }
+  .pill-primary:hover {
+    transform: translateY(-1px);
+  }
+  .pill-ghost {
+    background-color: color-mix(in srgb, var(--color-graphite) 6%, transparent);
+    color: var(--color-graphite);
+  }
+  .pill-ghost:hover {
+    background-color: color-mix(in srgb, var(--color-graphite) 10%, transparent);
   }
 
-  [data-locked="true"] .ctos-bracket {
-    border-color: var(--color-scan);
-    width: 13px;
-    height: 13px;
+  /* ----------------------------------------------------------
+     Leader line + numbered callout pin.
+     ---------------------------------------------------------- */
+  .pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 1px solid var(--ring-soft);
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-lead);
+    flex: none;
   }
-  [data-locked="true"] .ctos-reticle::before {
-    opacity: 1;
+  .pin-hot {
+    border-color: var(--color-signal);
+    color: var(--color-signal);
   }
-  [data-locked="true"] .ctos-readout {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@layer components {
-  /* --- pop: WD2's street-art side ------------------------------------ */
-  .poster {
-    font-family: var(--font-poster);
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: 0.84;
-    letter-spacing: -0.005em;
-  }
-  /* riso misregistration: magenta and cyan plates printed a hair off */
-  .riso {
-    text-shadow:
-      0.045em 0.025em 0 color-mix(in srgb, var(--color-hot) 88%, transparent),
-      -0.035em -0.02em 0 color-mix(in srgb, var(--color-scan) 70%, transparent);
-  }
-  .outline-text {
-    color: transparent;
-    -webkit-text-stroke: max(1.5px, 0.018em) var(--stroke, var(--color-ink));
-  }
-  .hazard {
-    background: repeating-linear-gradient(-45deg, var(--color-acid) 0 12px, var(--color-void) 12px 24px);
-  }
-  .halftone {
-    background-image: radial-gradient(currentColor 1.1px, transparent 1.5px);
-    background-size: 7px 7px;
-  }
-  /* readable ground for text laid over the 3D world */
-  .scrim-l {
-    background: linear-gradient(90deg, rgba(14, 12, 11, 0.9) 0%, rgba(14, 12, 11, 0.7) 45%, transparent 85%);
-  }
-  .scrim-b {
-    background: linear-gradient(0deg, rgba(14, 12, 11, 0.95) 0%, rgba(14, 12, 11, 0.6) 55%, transparent 100%);
-  }
-  /* A solid tint, not backdrop-filter: blurring a canvas that changes every
-     frame means re-blurring every frame — the most expensive thing on the page. */
-  .glass {
-    background: rgba(18, 15, 13, 0.86);
-  }
-  .tape-track {
-    animation: tape var(--tape-dur, 38s) linear infinite;
-  }
-  .tape-track[data-reverse="true"] {
-    animation-direction: reverse;
-  }
-  .spin-slow {
-    animation: spin 22s linear infinite;
-  }
-  .rec {
-    animation: rec 1.1s ease-in-out infinite alternate;
-    will-change: opacity;
-  }
-  /* CSS animations tick style every frame even when composited: pause what
-     isn't on screen (set by AnimationGate in pop.tsx) */
-  [data-offscreen] .tape-track,
-  [data-offscreen].tape-track,
-  [data-offscreen] .spin-slow,
-  [data-offscreen].spin-slow,
-  [data-offscreen] .rec,
-  [data-offscreen].rec {
-    animation-play-state: paused;
-  }
-  .channel-in {
-    animation: channel-in 0.42s var(--ease-snap) both;
+  /* The red pencil. Always beside a word, never alone (§1). */
+  .revision-mark {
+    color: var(--color-revision);
+    border-left: var(--lw-cut) solid var(--color-revision);
+    padding-left: 0.75rem;
   }
 }
 
-@keyframes tape {
-  to {
-    transform: translate3d(-50%, 0, 0);
+/* ============================================================
+   §4 — the drawing assembles itself.
+   Every rule here is inert until JS adds the state attribute,
+   so the finished drawing is what renders without JS (§6).
+   ============================================================ */
+@layer utilities {
+  .draw-on {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+    transition: stroke-dashoffset 1200ms var(--ease-in-draft);
   }
-}
-@keyframes rec {
-  from {
-    opacity: 1;
+  [data-drawn="true"] .draw-on {
+    stroke-dashoffset: 0;
   }
-  to {
-    opacity: 0.15;
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-/* a channel change: the panel tears in from a slice, then settles */
-@keyframes channel-in {
-  0% {
+
+  .fade-up {
     opacity: 0;
-    clip-path: inset(48% 0 48% 0);
-    transform: translate3d(-18px, 0, 0) skewX(-8deg);
-    filter: saturate(3) hue-rotate(-30deg);
+    transform: translateY(14px);
+    transition:
+      opacity 600ms var(--ease-in-draft),
+      transform 600ms var(--ease-in-draft);
   }
-  45% {
+  [data-drawn="true"] .fade-up {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translate3d(8px, 0, 0) skewX(3deg);
-  }
-  100% {
     transform: none;
-    filter: none;
   }
 }
 
-/* Calmer, not broken. See design-system.md §5. */
+/* ============================================================
+   §6 — reduced motion: everything in its finished state.
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .scanlines {
-    display: none;
+
+  .draw-on {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
-  .caret::after {
-    animation: none;
+  .fade-up {
     opacity: 1;
-  }
-  .tape-track,
-  .spin-slow,
-  .rec {
-    animation: none;
+    transform: none;
   }
 }
