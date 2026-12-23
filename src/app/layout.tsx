@@ -1,31 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo_Black, Inter_Tight } from "next/font/google";
+import City from "@/components/City";
 import Nav from "@/components/Nav";
 import { Footer } from "@/components/chapters";
 import { identity } from "@/lib/resume";
 import "./globals.css";
 
-// Pairing rationale lives in design-system.md §2.
-// A precise grotesque for headings — real character in the digits and the `g`,
-// and it holds at 12rem and at 1rem.
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-  display: "swap",
-});
-
-// Everything a draughtsman would hand-letter: dimensions, callouts, title blocks.
-const jbmono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jbmono",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+// Titles only: wide, heavy, and legible when it is cut into slices.
+const display = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-archivo", display: "swap" });
+const text = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
 const TITLE = `${identity.name} — ${identity.role}`;
 const DESCRIPTION =
@@ -46,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0C0E",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -54,15 +37,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${grotesk.variable} ${jbmono.variable} ${inter.variable} h-full antialiased`}
+      className={`${display.variable} ${text.variable} antialiased`}
     >
-      <body className="min-h-full">
+      <body>
         <a
           href="#main"
-          className="anno sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-signal focus:px-4 focus:py-3 focus:text-ground"
+          className="btn btn-lit sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
         >
           Skip to content
         </a>
+        <City />
         <Nav />
         <main id="main" tabIndex={-1} className="relative outline-none">
           {children}

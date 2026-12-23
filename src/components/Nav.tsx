@@ -1,62 +1,32 @@
 "use client";
 
-/**
- * The sheet header. It reads like the top edge of a drawing: who drew it, what
- * set this sheet belongs to, and which sheet you are on.
- *
- * Recruiter-first (design-system.md): the role sits in the header on every
- * page, so it is never more than a glance away.
- */
+/** The top letterbox bar. The bottom one is the subtitle bar in City.tsx. */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { identity } from "@/lib/resume";
 
-const SHEETS = [
-  { href: "/", label: "Overview", no: "00" },
-  { href: "/work", label: "Systems", no: "01" },
-  { href: "/record", label: "Record", no: "02" },
+const PAGES = [
+  { href: "/work", label: "Work" },
+  { href: "/record", label: "Record" },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
-
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-ground/92 backdrop-blur-none">
-      <div className="mx-auto flex h-14 w-full max-w-[1600px] items-center gap-6 px-5 sm:px-8">
-        <Link href="/" className="group flex items-baseline gap-3">
-          <span className="font-mono text-sm tracking-[0.14em] text-graphite">
-            {identity.handle}
-          </span>
-          <span className="anno hidden sm:inline">{identity.role}</span>
+    <header className="fixed inset-x-0 top-0 z-40 bg-black">
+      <div className="wrap flex h-14 items-center justify-between gap-4">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-3">
+          <strong className="font-semibold">{identity.name}</strong>
+          <span className="hidden text-dim md:inline">{identity.role}</span>
         </Link>
-
-        <nav aria-label="Sheets" className="ml-auto flex items-center gap-1">
-          {SHEETS.map((s) => {
-            const active =
-              s.href === "/" ? pathname === "/" : pathname.startsWith(s.href);
-            return (
-              <Link
-                key={s.href}
-                href={s.href}
-                aria-current={active ? "page" : undefined}
-                className={`anno flex items-center gap-2 px-2 py-2 transition-colors duration-150 sm:px-3 ${
-                  active ? "text-graphite" : "text-lead hover:text-graphite"
-                }`}
-              >
-                {/* The sheet number is drawing furniture — first thing to go
-                    when the row has to fit a 390px phone. */}
-                <span className={`fig hidden sm:inline ${active ? "text-signal" : "text-lead"}`}>
-                  {s.no}
-                </span>
-                <span>{s.label}</span>
-              </Link>
-            );
-          })}
-          <a
-            href={`mailto:${identity.email}`}
-            className="pill pill-primary ml-2 hidden sm:inline-flex"
-          >
+        <nav aria-label="Main" className="flex items-center gap-5 sm:gap-7">
+          {PAGES.map((p) => (
+            <Link key={p.href} href={p.href} aria-current={pathname.startsWith(p.href) ? "page" : undefined} className="link inline-flex min-h-11 items-center">
+              {p.label}
+            </Link>
+          ))}
+          <a href={`mailto:${identity.email}`} className="link inline-flex min-h-11 items-center text-lit">
             Hire me
           </a>
         </nav>

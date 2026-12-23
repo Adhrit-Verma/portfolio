@@ -40,10 +40,10 @@ export const thesis =
 export const proof = [
   { k: "Aviatrack", v: "Airline crew ops, sole contact — in client testing" },
   { k: "TableFox", v: "80 ms median on a 71-table, 25M-row database" },
-  { k: "Jimmy", v: "Ships as a signed installer, updates itself" },
+  { k: "Jimmy", v: "Ships as a one-file installer, updates itself" },
 ];
 
-/** Title-block figures. Every number traces to a resume line or a live repo. */
+/** Headline figures. Every number traces to a resume line or a live repo. */
 export const stats = [
   {
     label: "Years in production",
@@ -76,7 +76,7 @@ export const stats = [
 ];
 
 export const summary =
-  "Backend-focused software engineer with 3 years at Newru Technologies as the only in-house developer, owning products from design to deployment: REST APIs, database schemas, RBAC, GitLab CI/CD and VPS hosting. Built an airline crew-operations platform now in client testing, and the company's HR platform. Outside that, builds systems that run unattended — a read-only PostgreSQL MCP server, a local-first Windows assistant that ships as a signed installer and updates itself, and a multi-agent contract-review API.";
+  "Backend-focused software engineer with 3 years at Newru Technologies as the only in-house developer, owning products from design to deployment: REST APIs, database schemas, RBAC, GitLab CI/CD and VPS hosting. Built an airline crew-operations platform now in client testing, and the company's HR platform. Outside that, builds systems that run unattended — a read-only PostgreSQL MCP server, a local-first Windows assistant that ships as an installer and updates itself, and a multi-agent contract-review API.";
 
 export const profileTraits = [
   { k: "Discipline", v: "Backend — APIs, schemas, delivery" },
@@ -230,12 +230,4 @@ export const endpoints = [
   { label: "Phone", value: identity.phone, href: "tel:+919097148424", proto: "VOICE" },
   { label: "LinkedIn", value: "/in/adhrit-verma", href: LINKEDIN, proto: "HTTPS" },
   { label: "GitHub", value: "@Adhrit-Verma", href: GITHUB, proto: "HTTPS" },
-];
-
-/** The record page's sections — the rail in Nav.tsx jumps between these. */
-export const chapters = [
-  { id: "profile", index: "01", label: "Profile" },
-  { id: "access", index: "02", label: "Toolkit" },
-  { id: "caselog", index: "03", label: "Experience" },
-  { id: "creds", index: "04", label: "Credentials" },
 ];

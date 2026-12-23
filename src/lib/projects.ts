@@ -6,8 +6,7 @@
  * LookOut has no public repo (signed APK only), so its facts come from the
  * project's own PLAN.md and its site at lookoutapp.pages.dev.
  *
- * `flow` feeds both the dossier's written steps and the 3D pipeline formation
- * the camera travels (world/formations.ts), so the two can never disagree.
+ * Each slug is also a scene id in city.ts: the project's district.
  */
 import { GITHUB } from "./resume";
 
@@ -110,7 +109,7 @@ export const projects: Project[] = [
       {
         icon: "box",
         title: "Ships like a product",
-        text: "A signed Windows installer that brings its own Python and models, checks its own SHA-256, and updates itself with 0.5 MB patches. CI builds it on a clean VM and tests the install path on another.",
+        text: "A Windows installer that brings its own Python and models, checks its own SHA-256, and updates itself with 0.5 MB patches. CI builds it on a clean VM and tests the install path on another.",
       },
       {
         icon: "gate",
@@ -127,7 +126,7 @@ export const projects: Project[] = [
       { name: "qwen2.5:3b (Ollama)", role: "Yes/no card decisions" },
       { name: "Gemini / NVIDIA", role: "Spoken answers and agent steps" },
       { name: "Electron + React", role: "Click-through overlay" },
-      { name: "Inno Setup + CI", role: "Signed installer, self-updating" },
+      { name: "Inno Setup + CI", role: "One-file installer, self-updating" },
       { name: "MCP", role: "Read-only recall for Claude Desktop" },
     ],
     metrics: [

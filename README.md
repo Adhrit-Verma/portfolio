@@ -1,18 +1,12 @@
-# DRAFT — Adhrit Verma
+# Signal City: Adhrit Verma
 
-Portfolio for a **backend engineer (GenAI systems)**, built as a set of **engineering drawing
-sheets**. Every system is presented the way a draughtsman would document a machine: an exploded
-axonometric of how a request travels through it, numbered callouts, measured figures, a title block,
-and — in red pencil — what is still unproven.
+Portfolio for a **backend engineer (GenAI systems)**, built as **one night in one city**. It opens at
+dusk when the last person logs off, passes through a district per project, and ends at sunrise with
+everything still running. Each district shows how its project works: TableFox lights 6 towers out of
+71, Jimmy lights four windows, ClauseGuard raises one red flag.
 
-The spine is that **these systems run when nobody is watching**: Aviatrack enforces DGCA duty rules
-at 3am, Jimmy's product is the gate that decides *not* to interrupt, TableFox refuses the query,
-Contrast re-tests its own fixes before believing them.
-
-Recruiter-first: role, stack, years and three proof points are above the fold on every entry page.
-
-Pages: `/` (general arrangement), `/work` (sheet index), `/work/[slug]` (one sheet per system),
-`/record` (the dense, scannable CV page).
+Pages: `/` (the night), `/work` (a frame per system), `/work/[slug]` (one system in full),
+`/record` (the scannable CV page).
 
 Design decisions and token values live in [design-system.md](design-system.md). **It is the source of
 truth — do not re-litigate those values in components.**
@@ -39,24 +33,20 @@ and there is no server to run — `npm start` does not apply.
 
 ## Dependencies
 
-`next`, `react`, `react-dom`. That is the whole runtime list.
+`next`, `react`, `react-dom`. That is the whole runtime list. The city is raw WebGL2.
 
-The drawings are **SVG linework, not WebGL** — crisper at any zoom, a fraction of the weight, and
-animated with `stroke-dashoffset` rather than a render loop. That removed `three`,
-`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`, `postprocessing`, `gsap`
-and `lenis`. Entrances are CSS keyed off one `data-drawn` attribute set by a single
-[`useDrawn`](src/lib/useDrawn.ts) IntersectionObserver hook, so nothing animates per frame and the
-finished state is what renders without JS.
+## How the city works
 
-## How a drawing is made
+- [`src/lib/city.ts`](src/lib/city.ts): the scenes (palette, hour, caption, what lights up) and the skyline.
+- [`src/components/City.tsx`](src/components/City.tsx): one fixed canvas in the root layout. It finds the
+  `[data-scene]` section filling most of the screen and melts to it.
+- [`src/components/film.tsx`](src/components/film.tsx): the pieces pages are built from.
 
-[`src/lib/draw.ts`](src/lib/draw.ts) holds the isometric projection and the assembly builder — pure
-functions, no React. [`src/components/Axon.tsx`](src/components/Axon.tsx) is its only consumer.
+After changing a scene or adding a project, reshoot the share cards and `/work` frames (needs ffmpeg):
 
-**Geometry is never authored by hand.** An assembly is built from a project's `flow.nodes` in
-[`src/lib/projects.ts`](src/lib/projects.ts), which is also what renders the written callout list.
-The drawing and the prose are the same array and cannot drift apart. To change a pipeline, edit
-`flow.nodes` — the drawing follows.
+```bash
+npm run build && node scripts/stills.mjs && npm run build
+```
 
 ## Deploy to Netlify
 
@@ -79,17 +69,18 @@ verify.
 > against 282 ms**, and **96.9%** of needed tables in the top 6 on a 71-table, 25M-row database.
 > **The resume PDF should be corrected.**
 
-**Current** (a full sheet each): Jimmy, Contrast, ClauseGuard, TableFox, LookOut.
-**Archive** (shorter sheets): Gradient Dense Code, Two-Agent Self-Extending AI System.
+**Featured** (a scene on the home page): Jimmy, Contrast, ClauseGuard, TableFox, LookOut.
+**Recovered** (listed below them): Gradient Dense Code, Self-Extending Agents.
 
-Aviatrack and the HRM platform live in the Record page rather than the sheet index — they are client
-work, not public repos.
+Aviatrack and the HRM platform live on the Record page: they are client work, not public repos.
 
-LookOut is distributed as a signed APK and has no public repo, so its sheet links to
+LookOut is distributed as a signed APK and has no public repo, so its page links to
 [lookoutapp.pages.dev](https://lookoutapp.pages.dev) instead of GitHub.
 
-To add or move a system, edit the `projects` array in [src/lib/projects.ts](src/lib/projects.ts);
-`tier: "featured"` puts it in Current, `"recovered"` in Archive. No component changes needed.
+Jimmy's installer is **not** code-signed. Do not call it signed.
+
+To add a system, add it to [src/lib/projects.ts](src/lib/projects.ts), then give it a scene with the
+same id in [src/lib/city.ts](src/lib/city.ts).
 
 ## Accessibility
 
@@ -97,5 +88,5 @@ To add or move a system, edit the `projects` array in [src/lib/projects.ts](src/
 checking console errors, broken images, horizontal overflow, invisible text and axe-core WCAG 2 A/AA.
 **It currently reports 0 findings across 33 runs.** Keep it there.
 
-Drawings are `aria-hidden` and everything they say is also said in text — the assembly is an ordered
-list, the figures are written out. Under reduced motion every drawing renders assembled.
+The city is `aria-hidden`, can be paused from the bottom bar, and is a still frame under reduced motion.
+Without WebGL2 or JavaScript there is a CSS sunset and all the content.

@@ -1,276 +1,396 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DRAFT — tokens. Source of truth: design-system.md
-   Three inks on one ground. Do not add a fourth.
+   SIGNAL CITY — tokens. Source of truth: design-system.md
+   The city's own colours live in src/lib/city.ts, per scene.
    ============================================================ */
 @theme {
-  --color-ground: #0b0c0e;
-  --color-ground-hi: #111317;
-  --color-rule: #22262c;
-  --color-rule-hi: #343a42;
-  --color-graphite: #e6e8ec;
-  --color-lead: #9ba3ae;
-  --color-blueprint: #4da3ff;
-  --color-signal: #ff7a1a;
-  --color-revision: #ff4d4d;
+  --color-ground: #0b090f; /* same value as GROUND in City.tsx */
+  --color-ink: #ece7dc;
+  --color-dim: #aca6b3;
+  --color-lit: #ffc454;
+  --color-line: #2a2632;
 
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-archivo), "Arial Black", Impact, sans-serif;
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
 
-  /* §4: two easings only. Arriving, and leaving. */
-  --ease-in-draft: cubic-bezier(0.165, 0.84, 0.44, 1);
-  --ease-out-draft: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-cut: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 @layer base {
   :root {
     color-scheme: dark;
-    /* §5: derived rings — never a second hard-coded palette. */
-    --ring-soft: color-mix(in srgb, var(--color-graphite) 20%, var(--color-rule));
-    --ring-active: color-mix(in srgb, var(--color-graphite) 45%, var(--color-rule));
-    /* §3: the three line weights, so SVG and CSS agree. */
-    --lw-construction: 0.75;
-    --lw-visible: 1.25;
-    --lw-cut: 2;
   }
-
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 72px;
   }
-
   body {
-    background-color: var(--color-ground);
-    color: var(--color-graphite);
-    font-family: var(--font-sans);
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font: 400 1.0625rem/1.55 var(--font-sans);
     overflow-x: clip;
-    font-synthesis-weight: none;
   }
-
   ::selection {
-    background: var(--color-signal);
-    color: var(--color-ground);
+    background: var(--color-lit);
+    color: #000;
   }
-
   :focus-visible {
-    outline: 2px solid var(--color-blueprint);
+    outline: 3px solid var(--color-lit);
     outline-offset: 3px;
-    border-radius: 2px;
   }
-
-  h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.03em;
-    line-height: 0.92;
     text-wrap: balance;
-  }
-
-  /* §6: a figure mid-count must never reflow or misread. */
-  .fig {
-    font-variant-numeric: tabular-nums;
   }
 }
 
 @layer components {
-  /* ----------------------------------------------------------
-     Annotation — everything a draughtsman would hand-letter.
-     ---------------------------------------------------------- */
-  .anno {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-lead);
+  .wrap {
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
   }
 
-  .anno-sm {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    line-height: 1;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  /* ---------- the picture ---------- */
+  /* The gradient is the city's sky without WebGL2 or JavaScript. */
+  .city {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100lvh;
+    overflow: hidden;
+    background: linear-gradient(#16143a, #3e265c 22%, #963a64 38%, #ec684a 50%, #ffb058 57%, var(--color-ground) 57.1%);
+  }
+  .city canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+  }
+  .city canvas + canvas {
+    width: 100%;
+    height: 100%;
+    image-rendering: auto;
   }
 
-  /* ----------------------------------------------------------
-     The sheet grid. Decorative, never under text.
-     A drawing's underlay: fine squares, heavier every fifth.
-     ---------------------------------------------------------- */
-  .sheet-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--color-rule) 85%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-rule) 85%, transparent) 1px, transparent 1px),
-      linear-gradient(to right, color-mix(in srgb, var(--color-rule) 40%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-rule) 40%, transparent) 1px, transparent 1px);
-    background-size:
-      120px 120px,
-      120px 120px,
-      24px 24px,
-      24px 24px;
-  }
-
-  /* ----------------------------------------------------------
-     §5 Surface — tone step, not an outline.
-     ---------------------------------------------------------- */
-  .wash {
-    background-color: color-mix(in srgb, var(--color-graphite) 4%, transparent);
-    transition: background-color 150ms var(--ease-in-draft);
-  }
-  .wash-hover:hover {
-    background-color: color-mix(in srgb, var(--color-graphite) 7%, transparent);
-  }
-
-  /* A borderless round wash behind an icon (Unsloth's icon disc). */
-  .disc {
-    border-radius: 9999px;
-    background-color: color-mix(in srgb, var(--color-graphite) 8%, transparent);
-  }
-
-  /* ----------------------------------------------------------
-     A true frame: the sheet border and the title block only.
-     Hairline is a masked gradient edge — bright top-left, clear
-     bottom-right. Ported from React Bits' SpotlightCard.
-     ---------------------------------------------------------- */
-  .framed {
+  .shot {
     position: relative;
-    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: 112svh;
+    padding: 6rem 0 5.25rem;
+    overflow-x: clip;
   }
-  .framed::before {
+  .shot:first-child,
+  article > .shot:first-child {
+    min-height: 100svh;
+  }
+  .shot-short,
+  .shot-short:first-child {
+    min-height: 78svh;
+  }
+
+  .ground {
+    position: relative;
+    background: var(--color-ground);
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+    /* let the next shot's sky clear the dither before its type arrives */
+    margin-bottom: 64px;
+  }
+  .ground-last {
+    margin-bottom: 0;
+  }
+  .ground::before,
+  .ground:not(.ground-last)::after {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: 1;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 64px;
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAAQklEQVR42pXOMQoAMAwCQNfSof9/re3SRWIwg4NEjmCvwxe4oDvqQCXGAkVgJZT8SIAb/cL0Bys4ibFgg4odC+3oAiY4UUGAAD0sAAAAAElFTkSuQmCC") 0 0 / 32px 64px repeat-x;
+    image-rendering: pixelated;
     pointer-events: none;
-    padding: 1.25px;
-    background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-graphite) 26%, transparent) 0%,
-      color-mix(in srgb, var(--color-rule) 90%, transparent) 42%,
-      color-mix(in srgb, var(--color-rule) 55%, transparent) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
+  }
+  .ground:not(.ground-last)::after {
+    bottom: auto;
+    top: 100%;
+    transform: scaleY(-1);
   }
 
-  /* ----------------------------------------------------------
-     Controls. Pill only when it is an action (§5).
-     ---------------------------------------------------------- */
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+  /* ---------- type ---------- */
+  .title {
+    font-family: var(--font-display);
+    font-size: min(var(--fit), 21svh, var(--max));
+    line-height: 0.88;
+    letter-spacing: -0.035em;
     text-transform: uppercase;
-    padding: 0.625rem 1.125rem;
-    transition:
-      background-color 150ms var(--ease-in-draft),
-      color 150ms var(--ease-in-draft),
-      transform 150ms var(--ease-in-draft);
   }
-  .pill-primary {
-    background: var(--color-signal);
-    color: var(--color-ground);
-    font-weight: 500;
+  @media (min-width: 700px) {
+    .title-line {
+      font-size: min(var(--fit-line), 21svh, var(--max));
+      white-space: nowrap;
+    }
   }
-  .pill-primary:hover {
-    transform: translateY(-1px);
+  .slices {
+    position: relative;
+    display: block;
   }
-  .pill-ghost {
-    background-color: color-mix(in srgb, var(--color-graphite) 6%, transparent);
-    color: var(--color-graphite);
+  .slices > span {
+    display: block;
   }
-  .pill-ghost:hover {
-    background-color: color-mix(in srgb, var(--color-graphite) 10%, transparent);
+  .slices > span + span {
+    position: absolute;
+    inset: 0;
+  }
+  .h-big {
+    font: 400 clamp(2.1rem, 5vw, 4.25rem) / 0.98 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .h-mid {
+    font: 400 clamp(1.6rem, 3vw, 2.4rem) / 1.05 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .figure {
+    font: 400 clamp(2.4rem, 5.4vw, 4.5rem) / 0.95 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--color-lit);
   }
 
-  /* ----------------------------------------------------------
-     Leader line + numbered callout pin.
-     ---------------------------------------------------------- */
-  .pin {
+  /* A film subtitle: every wrapped line carries its own strip. */
+  .sub {
+    max-width: 46ch;
+    line-height: 1.5;
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+  .sub > span {
+    background: var(--color-ground);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.2em 0.45em;
+    margin-left: -0.45em;
+  }
+  .plate {
+    background: var(--color-ground);
+  }
+
+  /* ---------- controls ---------- */
+  .btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 1.375rem;
-    height: 1.375rem;
-    border: 1px solid var(--ring-soft);
-    border-radius: 9999px;
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-lead);
-    flex: none;
+    min-height: 2.875rem;
+    padding: 0.4rem 1.15rem;
+    background: #24202c;
+    font-weight: 600;
+    transition: background-color 150ms var(--ease-cut), color 150ms var(--ease-cut);
   }
-  .pin-hot {
-    border-color: var(--color-signal);
-    color: var(--color-signal);
+  .btn:hover {
+    background: var(--color-ink);
+    color: #000;
   }
-
-  /* The red pencil. Always beside a word, never alone (§1). */
-  .revision-mark {
-    color: var(--color-revision);
-    border-left: var(--lw-cut) solid var(--color-revision);
-    padding-left: 0.75rem;
+  .btn-lit {
+    background: var(--color-lit);
+    color: #000;
   }
-}
-
-/* ============================================================
-   §4 — the drawing assembles itself.
-   Every rule here is inert until JS adds the state attribute,
-   so the finished drawing is what renders without JS (§6).
-   ============================================================ */
-@layer utilities {
-  .draw-on {
-    stroke-dasharray: var(--len);
-    stroke-dashoffset: var(--len);
-    transition: stroke-dashoffset 1200ms var(--ease-in-draft);
+  .link {
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
   }
-  [data-drawn="true"] .draw-on {
-    stroke-dashoffset: 0;
+  .link:hover,
+  .link[aria-current] {
+    text-decoration-line: underline;
   }
 
-  .fade-up {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 600ms var(--ease-in-draft),
-      transform 600ms var(--ease-in-draft);
+  /* The bottom letterbox bar: hour, caption, pause. */
+  .subtitle-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 2.75rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+    background: #000;
+    color: var(--color-dim);
+    font-size: 0.9375rem;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 250ms var(--ease-cut), visibility 250ms;
   }
-  [data-drawn="true"] .fade-up {
-    opacity: 1;
+  .subtitle-bar[data-show] {
     transform: none;
+    visibility: visible;
+  }
+  .subtitle-bar p {
+    display: flex;
+    gap: 0.9rem;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .subtitle-bar p > :first-child {
+    color: var(--color-lit);
+  }
+  .subtitle-bar p > :last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .subtitle-bar button {
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    margin-right: -0.5rem;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .subtitle-bar button:hover {
+    color: var(--color-lit);
+  }
+
+  /* ---------- reading ---------- */
+  .row {
+    border-top: 1px solid var(--color-line);
+  }
+  .pixel-list > li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .pixel-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    background: var(--color-lit);
+  }
+
+  /* A bar made of tower windows. */
+  .windows {
+    display: block;
+    height: 22px;
+    min-width: 8px;
+    background: repeating-linear-gradient(90deg, #4a4456 0 6px, transparent 6px 10px);
+    -webkit-mask: linear-gradient(#000 0 9px, transparent 9px 13px, #000 13px);
+    mask: linear-gradient(#000 0 9px, transparent 9px 13px, #000 13px);
+  }
+  .windows-lit {
+    background: repeating-linear-gradient(90deg, var(--color-lit) 0 6px, transparent 6px 10px);
+  }
+
+  /* The wire between the towers, laid flat: one square per step. */
+  .steps {
+    --gap: 1.75rem;
+    position: relative;
+    display: grid;
+    gap: var(--gap);
+  }
+  .steps > li {
+    position: relative;
+    padding-left: 2.25rem;
+  }
+  .steps > li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0.3rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-ground);
+  }
+  .steps > li[data-hot]::before {
+    border-color: var(--color-lit);
+    background: var(--color-lit);
+  }
+  .steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0.6rem;
+    width: 2px;
+    height: calc(100% + var(--gap));
+    background: #575064;
+  }
+  .steps strong {
+    display: block;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+  .steps span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-dim);
+  }
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    }
+    .steps > li {
+      padding: 2rem 0 0;
+    }
+    .steps > li::before {
+      top: 0;
+    }
+    .steps > li:not(:last-child)::after {
+      left: 0;
+      top: 6px;
+      width: calc(100% + var(--gap));
+      height: 2px;
+    }
+    /* one request, travelling the whole wire */
+    .steps::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 3px;
+      left: 0;
+      width: calc(100% * (var(--n) - 1) / var(--n));
+      height: 8px;
+      background: linear-gradient(#fff 0 0) 0 0 / 8px 8px no-repeat;
+      animation: travel 6s linear infinite;
+    }
+  }
+
+  .frame img {
+    transition: transform 700ms var(--ease-cut);
+  }
+  .frame:hover img {
+    transform: scale(1.04);
   }
 }
 
 /* ============================================================
-   §6 — reduced motion: everything in its finished state.
+   Motion. Everything rests in its finished state; these only
+   describe where it comes from.
    ============================================================ */
+.title-now .slices > span,
+[data-on] .title:not(.title-now) .slices > span {
+  animation: slice-in 800ms var(--ease-cut) calc(var(--i) * 28ms) backwards;
+}
+@keyframes slice-in {
+  from {
+    transform: translateX(var(--from));
+  }
+  35% {
+    transform: translateX(calc(var(--from) * -0.25));
+  }
+}
+@keyframes travel {
+  to {
+    background-position: 100% 0;
+  }
+}
+[data-paused] * {
+  animation-play-state: paused !important;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .draw-on {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-  }
-  .fade-up {
-    opacity: 1;
-    transform: none;
+    animation: none !important;
+    transition: none !important;
   }
 }

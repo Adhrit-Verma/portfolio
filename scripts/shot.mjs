@@ -1,25 +1,16 @@
 // Quick look at specific spots: node scripts/shot.mjs <route> <width>x<height> <id>[@fraction] ...
 // Saves inspect/spot-<id>-<w>.png — for checking one fix without a full inspection.
-import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
-import path from "node:path";
+import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { GPU, serve } from "./serve.mjs";
 
 const [route, size, ...spots] = process.argv.slice(2);
 const [W, H] = size.split("x").map(Number);
-const OUT = path.resolve("out");
-const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const f = [p, `${p}.html`, path.join(p, "index.html")].map((c) => path.join(OUT, c)).find((c) => existsSync(c) && statSync(c).isFile());
-  res.writeHead(f ? 200 : 404);
-  res.end(f ? readFileSync(f) : "");
-});
-await new Promise((r) => server.listen(0, r));
+const { base, close } = await serve();
 mkdirSync("inspect", { recursive: true });
-const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch(GPU);
 const page = await browser.newPage({ viewport: { width: W, height: H } });
-await page.addInitScript(() => sessionStorage.setItem("ctos-booted", "1"));
-await page.goto(`http://localhost:${server.address().port}${route}`, { waitUntil: "networkidle" });
+await page.goto(base + route, { waitUntil: "networkidle" });
 await page.waitForTimeout(1200);
 for (const spot of spots) {
   const [id, frac = "0.3"] = spot.split("@");
@@ -37,4 +28,4 @@ for (const spot of spots) {
   await page.screenshot({ path: `inspect/spot-${id}-${W}.png` });
 }
 await browser.close();
-server.close();
+close();
