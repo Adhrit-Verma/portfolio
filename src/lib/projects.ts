@@ -445,16 +445,16 @@ export const projects: Project[] = [
     year: "2026",
     status: "PUBLISHED v1.9",
     tier: "featured",
-    hook: "Two paired phones sharing live status, where every sensitive request needs the other person to tap accept — and the server never sees a single readable byte.",
+    hook: "Two paired phones sharing live status, where every sensitive request needs the other person to tap accept — and the server can't open your photos or camera.",
     problem:
       "Apps in this category are built the easy way: one phone reads the other's data on a schedule, the vendor holds the photos, and nobody is asked. That is the stalkerware pattern, and it is also a design failure — the interesting version is the one where consent is structural and the server is untrusted.",
     approach:
-      "Both phones install, both grant, and every camera, call-log or live request raises a prompt the partner must accept before anything is captured. Media is encrypted on the phone that made it and decrypted only on the other one, so Firestore and Cloudflare are a relay and nothing more. Built entirely on free tiers — no paid plan, no server to run.",
+      "Both phones install, both grant, and every camera, call-log or live request raises a prompt the partner must accept before anything is captured. Media is encrypted on the phone that made it and decrypted only on the other one, so for media Firestore and Cloudflare are only a relay. Built entirely on free tiers — no paid plan, no server to run.",
     perks: [
       {
         icon: "lock",
-        title: "The server holds only ciphertext",
-        text: "Each phone generates an EC P-256 pair whose private key is wrapped by an Android Keystore AES key. Both derive the same AES-256-GCM key over ECDH + HKDF-SHA256. Google and Cloudflare carry bytes they cannot read.",
+        title: "The server can't open your media",
+        text: "Each phone generates an EC P-256 pair whose private key is wrapped by an Android Keystore AES key. Both derive the same AES-256-GCM key over ECDH + HKDF-SHA256. Google and Cloudflare carry photos, call lists and camera frames they cannot read. Status such as battery and places is access-controlled, not end-to-end encrypted.",
       },
       {
         icon: "gate",
@@ -502,7 +502,7 @@ export const projects: Project[] = [
         { label: "Encrypt", sub: "AES-256-GCM on the phone", hot: true },
         { label: "Relay", sub: "deleted once both phones have it" },
       ],
-      note: "Nothing is captured before the accept, and nothing readable ever reaches a server.",
+      note: "Nothing is captured before the accept, and captured media never reaches a server in readable form.",
     },
     shots: [],
     limits: [

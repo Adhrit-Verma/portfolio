@@ -25,7 +25,7 @@ export const identity = {
   openTo: "Bengaluru or remote",
   email: "adhrit007@gmail.com",
   phone: "+91 90971 48424",
-  employer: "Newru Technologies",
+  employer: "a software company",
   since: "SEP 2023",
 };
 
